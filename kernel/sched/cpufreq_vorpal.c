@@ -93,7 +93,7 @@
 /* Little daily cap: just above the V/f knee. */
 #define RFX_D_LITTLE_CAP_PCT		65
 /* Sustained caps: long foreground/background work at lower voltage. */
-#define RFX_D_LITTLE_SUSTAINED_CAP_PCT	100
+#define RFX_D_LITTLE_SUSTAINED_CAP_PCT	80
 /* Sustained latches, skewed 1.25x (real demand on at ~58%, off at ~44%). */
 #define RFX_D_LITTLE_LIFT_PCT		72
 #define RFX_D_LITTLE_DROP_PCT		55
@@ -102,7 +102,7 @@
 #define RFX_D_PRIME_CAP_PCT		68
 #define RFX_D_BIG_LIFT_PCT		80
 #define RFX_D_BIG_DROP_PCT		68
-#define RFX_D_BIG_SUSTAINED_CAP_PCT	100
+#define RFX_D_BIG_SUSTAINED_CAP_PCT	80
 #define RFX_D_PRIME_SUSTAINED_CAP_PCT	80
 
 /* ---- Util EMA: rise instant, decay time-normalised, so the time constant is
@@ -207,7 +207,7 @@ static DEFINE_SPINLOCK(rfx_policy_list_lock);
 
 /* Thermal poller state (deferrable, sleeps -> never in the util hook). */
 static struct thermal_zone_device *rfx_tz;
-/* MTK CPU thermal zone type (see /sys/class/thermal/thermal_zone*/type). */
+/* MTK CPU thermal zone type (see /sys/class/thermal/thermal_zoneN/type). */
 static char rfx_tz_name[THERMAL_NAME_LENGTH] = "mtktscpu";
 static struct delayed_work rfx_thermal_work;
 
@@ -317,17 +317,12 @@ static struct cpufreq_governor vorpal_gov;
 /* ===================================================================== */
 
 /*
- * boosted_cpu_util() differs between trees: the original backport calls the
- * QCOM form (cpu, walt_load *). A literal 0 builds against both that and the
- * AOSP (cpu, other_util) form; if grep shows a single-argument version in this
- * tree (grep -rn boosted_cpu_util kernel/sched/), drop the ", 0". Without
- * SCHED_TUNE there is no boost margin: use the raw CFS PELT signal.
+ * boosted_cpu_util() takes a single argument in this tree (defined in
+ * kernel/sched/fair.c) and is NOT declared in sched.h. cpufreq_schedutil.c
+ * declares it locally, so do the same here.
  */
-#ifdef CONFIG_SCHED_TUNE
-#define RFX_BOOSTED_UTIL(cpu)	boosted_cpu_util((cpu), 0)
-#else
-#define RFX_BOOSTED_UTIL(cpu)	READ_ONCE(cpu_rq(cpu)->cfs.avg.util_avg)
-#endif
+unsigned long boosted_cpu_util(int cpu);
+#define RFX_BOOSTED_UTIL(cpu)	boosted_cpu_util((cpu))
 
 /*
  * The raw CFS signal alone is blind to three things that dominate this
