@@ -102,7 +102,7 @@
 #define RFX_D_PRIME_CAP_PCT		68
 #define RFX_D_BIG_LIFT_PCT		80
 #define RFX_D_BIG_DROP_PCT		68
-#define RFX_D_BIG_SUSTAINED_CAP_PCT	80
+#define RFX_D_BIG_SUSTAINED_CAP_PCT	100
 #define RFX_D_PRIME_SUSTAINED_CAP_PCT	80
 
 /* ---- Util EMA: rise instant, decay time-normalised, so the time constant is
