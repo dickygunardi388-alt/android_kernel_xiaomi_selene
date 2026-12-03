@@ -93,7 +93,7 @@
 /* Little daily cap: just above the V/f knee. */
 #define RFX_D_LITTLE_CAP_PCT		65
 /* Sustained caps: long foreground/background work at lower voltage. */
-#define RFX_D_LITTLE_SUSTAINED_CAP_PCT	80
+#define RFX_D_LITTLE_SUSTAINED_CAP_PCT	100
 /* Sustained latches, skewed 1.25x (real demand on at ~58%, off at ~44%). */
 #define RFX_D_LITTLE_LIFT_PCT		72
 #define RFX_D_LITTLE_DROP_PCT		55
