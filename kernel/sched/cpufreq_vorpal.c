@@ -1451,7 +1451,7 @@ static void rfx_policy_free(struct rfx_policy *p)
 
 /*
  * DVFS worker for the slow path (any driver without fast_switch -- on the
- * SM6150 boards this governor ships on, mediatek-cpufreq, so every commit goes
+ * MT6768 boards this governor ships on, mediatek-cpufreq, so every commit goes
  * through here). SCHED_DEADLINE, not SCHED_FIFO: a DL task needs the clock
  * this worker is about to raise, so it must not be preemptible by one, and an
  * RT worker shares rt_rq bandwidth a runaway vendor RT thread can throttle.
