@@ -97,15 +97,6 @@ config CPU_FREQ_DEFAULT_GOV_ONDEMAND
 	  governor. If unsure have a look at the help section of the
 	  driver. Fallback governor will be the performance governor.
 
-config CPU_FREQ_DEFAULT_GOV_VORPAL
-	bool "vorpal"
-	depends on SMP && CPU_FREQ_GOV_SCHEDUTIL
-	select CPU_FREQ_GOV_VORPAL
-	select CPU_FREQ_GOV_PERFORMANCE
-	help
-	  Use the 'vorpal' CPUFreq governor by default. The fallback
-	  governor will be 'performance'.
-
 config CPU_FREQ_DEFAULT_GOV_CONSERVATIVE
 	bool "conservative"
 	select CPU_FREQ_GOV_CONSERVATIVE
@@ -231,25 +222,6 @@ config CPU_FREQ_GOV_CONSERVATIVE
 	  For details, take a look at linux/Documentation/cpu-freq.
 
 	  If in doubt, say N.
-
-config CPU_FREQ_GOV_VORPAL
-	tristate "'vorpal' cpufreq policy governor"
-	depends on CPU_FREQ && SMP && CPU_FREQ_GOV_SCHEDUTIL
-	select CPU_FREQ_GOV_ATTR_SET
-	select IRQ_WORK
-	help
-	  Vorpal is a schedutil-derived governor with a tri-cluster aware
-	  frequency shape. It drives frequency from a policy-wide EMA of
-	  boosted schedutil throughput, applies per-cluster floors and caps
-	  as percentages of the effective thermal ceiling, and recognizes
-	  two profiles: gaming (high band with a warmup ramp) and daily
-	  (ceiling-relative caps with sustained-load cap lift).
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called cpufreq_vorpal.
-
-	  If in doubt, say N.
-
 
 config CPU_FREQ_GOV_SCHEDUTIL
 	bool "'schedutil' cpufreq policy governor"
